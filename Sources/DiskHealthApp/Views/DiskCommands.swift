@@ -29,8 +29,9 @@ struct DiskCommands: Commands {
             Button(L("Check for New Versions…", "Voir les nouvelles versions…")) {
                 NSWorkspace.shared.open(AppInfo.releasesURL)
             }
-            Button(L("Support Aman Disk on Ko-fi…", "Soutenir Aman Disk sur Ko-fi…")) {
-                NSWorkspace.shared.open(AppInfo.supportURL)
+            Divider()
+            Button(L("Veridis Go Website…", "Site de Veridis Go…")) {
+                NSWorkspace.shared.open(VeridisGo.websiteURL)
             }
         }
         
@@ -120,10 +121,10 @@ struct DiskCommands: Commands {
         )
         
         let line3 = NSAttributedString(
-            string: L("Support the project on Ko-fi\n", "Soutenir le projet sur Ko-fi\n"),
+            string: L("Made by Veridis Go", "Conçu par Veridis Go") + "\n",
             attributes: [
                 .font: font,
-                .link: AppInfo.supportURL,
+                .link: VeridisGo.websiteURL,
                 .foregroundColor: NSColor.linkColor,
                 .underlineStyle: NSUnderlineStyle.single.rawValue,
                 .paragraphStyle: paragraphStyle

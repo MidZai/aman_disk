@@ -11,7 +11,6 @@ public enum AppInfo {
     public static let repositoryURL = URL(string: "https://github.com/MidZai/aman_disk")!
     /// Opened in the browser: the app itself never checks for updates.
     public static let releasesURL = repositoryURL.appendingPathComponent("releases")
-    public static let supportURL = URL(string: "https://ko-fi.com/midzai")!
     public static let newIssueURL = URL(string: "https://github.com/MidZai/aman_disk/issues/new?template=usb-compatibility.yml")!
     public static let compatibilityDocURL = URL(string: "https://github.com/MidZai/aman_disk/blob/main/docs/COMPATIBILITY.md")!
 }

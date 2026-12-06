@@ -158,9 +158,11 @@ private struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .safeAreaInset(edge: .bottom) {
-            SupportButton()
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
+            // “Made by VERIDIS▮GO” signature (VeridisGoLogo.swift), replaced the Ko-fi card.
+            MadeByVeridisGo()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
         }
     }
 
@@ -464,54 +466,5 @@ struct VolumeRowView: View {
             }
         }
         .padding(.vertical, 1)
-    }
-}
-
-/// “Support” card at the bottom of the sidebar: visible without being intrusive.
-struct SupportButton: View {
-    @State private var isHovered = false
-
-    private static let tint = Color.pink
-
-    var body: some View {
-        Button {
-            NSWorkspace.shared.open(AppInfo.supportURL)
-        } label: {
-            HStack(spacing: 10) {
-                Image(systemName: "heart.fill").accessibilityHidden(true)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 28, height: 28)
-                    .background(Self.tint.gradient, in: Circle())
-                    .scaleEffect(isHovered ? 1.08 : 1)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(L("Support Aman Disk", "Soutenir Aman Disk"))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.primary)
-                    Text(L("Free & open source · Ko-fi", "Gratuit et libre · Ko-fi"))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-                Image(systemName: "arrow.up.right").accessibilityHidden(true)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .opacity(isHovered ? 1 : 0.5)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 8)
-            .background(Self.tint.opacity(isHovered ? 0.16 : 0.09), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Self.tint.opacity(0.25)))
-            .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .animation(.easeOut(duration: 0.15), value: isHovered)
-        .help(L("Opens the project's Ko-fi page in your browser", "Ouvre la page Ko-fi du projet dans votre navigateur"))
-        .accessibilityLabel(L("Support Aman Disk on Ko-fi", "Soutenir Aman Disk sur Ko-fi"))
-        .onHover { hovering in
-            isHovered = hovering
-            // set() rather than push()/pop(): an interrupted hover doesn't leave the pointing-hand cursor stuck.
-            (hovering ? NSCursor.pointingHand : NSCursor.arrow).set()
-        }
     }
 }
