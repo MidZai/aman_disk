@@ -14,7 +14,7 @@ In the logo SVGs the text is converted to outlines: no font to install.
 - icon-composer-layers/: 3 separate layers (1024 px) for Icon Composer; set #0B2230 as the background color
 - menu-bar/: black “template” icon for the menu bar (macOS inverts it by itself in dark mode)
 - logo/: full logo, light-background and dark-background versions (SVG + PNG @2x)
-- web/: favicon, website icons, square avatar for GitHub and Ko-fi
+- web/: favicon, website icons, square avatar for GitHub
 
 The gauge is fixed at 80% in all of these files.
 

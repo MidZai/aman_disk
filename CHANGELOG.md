@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Veridis Go
+- The Ko-fi card is gone. The bottom of the sidebar now reads "Made by" with the Veridis Go logo, which opens veridisgo.com (the logo alone when the sidebar is too narrow). The Help menu and the About window link to the studio's website instead of Ko-fi.
+- README: Ko-fi links and the GitHub Sponsor button removed; "Made by Veridis Go" added.
+
 ## 1.0.1 — 2026-10-12
 
 Corrections from a full review. No change to the interface except the points below.

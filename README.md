@@ -13,14 +13,10 @@ Native macOS app for Apple Silicon and Intel Macs · Universal binary · Complet
   <a href="https://github.com/MidZai/aman_disk/releases/latest">
     <img src="https://img.shields.io/badge/Download_for_macOS-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" height="44">
   </a>
-  &nbsp;
-  <a href="https://ko-fi.com/midzai">
-    <img src="https://img.shields.io/badge/Support_on_Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" height="44">
-  </a>
 </p>
 
 <p align="center">
-  <sub>Free and open source · macOS 14 or later · Apple Silicon and Intel · <a href="https://github.com/MidZai/aman_disk/releases/latest">Latest version</a> · <a href="https://midzai.github.io/aman_check/">Website</a> · Sister project: <a href="https://github.com/MidZai/aman_check">Aman Check</a>, a condition report for used Macs</sub>
+  <sub>Free and open source · macOS 14 or later · Apple Silicon and Intel · <a href="https://github.com/MidZai/aman_disk/releases/latest">Latest version</a> · <a href="https://midzai.github.io/aman_check/">Website</a> · Sister project: <a href="https://github.com/MidZai/aman_check">Aman Check</a>, a condition report for used Macs · Made by <a href="https://veridisgo.com">Veridis Go</a></sub>
 </p>
 
 <p align="center">
@@ -48,7 +44,7 @@ Native macOS app for Apple Silicon and Intel Macs · Universal binary · Complet
 
 ## Privacy
 
-- **No network connection**: Aman Disk never connects to the Internet. No telemetry, no update check. The only links (GitHub, including “Check for New Versions…”, and Ko-fi) open in your browser when you click them.
+- **No network connection**: Aman Disk never connects to the Internet. No telemetry, no update check. The only links (GitHub, including “Check for New Versions…”, and the Veridis Go website) open in your browser when you click them.
 - **No data sent**: history and results stay on your Mac, in `~/Library/Application Support/io.github.aman-disk.AmanDisk/`.
 - **Aman never changes your data.** One exception: it turns on S.M.A.R.T. if it's turned off (you can disable this in Settings). The app never asks for an administrator password. The performance test, which you start yourself, writes a temporary file that is deleted afterwards, even if the app is force-quit.
 
@@ -122,11 +118,16 @@ The name has three meanings, and all of them fit an app that watches over your d
 - In **Tolkien**'s world, Aman is the Blessed Realm, the land in the far West where the Valar live. It is Gandalf's original home: before coming to Middle-earth, he lived there as Olórin, in the gardens of Lórien in Valinor.
 - In **Arabic**, *amān* (أمان) means safety and security, and also peace of mind: the calm of knowing you are protected.
 
-## Support the project
+## Made by Veridis Go
 
-Aman Disk is free and open source. If you find it useful, you can support its development on Ko-fi.
+<a href="https://veridisgo.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Branding/Veridis-Go/veridisgo-logo-creme.svg">
+    <img alt="Veridis Go" src="Branding/Veridis-Go/veridisgo-logo-encre.svg" height="20">
+  </picture>
+</a>
 
-<a href="https://ko-fi.com/midzai"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support on Ko-fi"></a>
+Aman Disk is made by [Veridis Go](https://veridisgo.com), a software studio in Béjaïa. It is free and open source.
 
 ## License
 
