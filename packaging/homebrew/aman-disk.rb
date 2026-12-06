@@ -1,6 +1,6 @@
 cask "aman-disk" do
-  version "1.0.1"
-  sha256 "2af8fc3c17ed74136d57426b516bf5fd76c7392d13ad0d55c70f9ec6588cfe9e"
+  version "1.0.2"
+  sha256 "0bcbbd2016cd56be453e709260a12c9f8c4fc3e90e074180e36b7315f7c27e78"
 
   url "https://github.com/MidZai/aman_disk/releases/download/v#{version}/Aman-Disk-#{version}.dmg"
   name "Aman Disk"
