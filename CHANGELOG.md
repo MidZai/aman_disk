@@ -1,10 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 — 2026-12-06
 
 ### Veridis Go
 - The Ko-fi card is gone. The bottom of the sidebar now reads "Made by" with the Veridis Go logo, which opens veridisgo.com (the logo alone when the sidebar is too narrow). The Help menu and the About window link to the studio's website instead of Ko-fi.
 - README: Ko-fi links and the GitHub Sponsor button removed; "Made by Veridis Go" added.
+
+### Translations
+- Spanish extra texts were in Portuguese (“Salud desconhecida”), Hindi and Vietnamese extra texts were in French. A test now checks that each table is written in its own language.
+
+### Engine
+- The same engine now also builds for older macOS versions (shared with Aman Legacy): no IOKit or CryptoKit call newer than the system, Low Power Mode read only where it exists, default temperature unit taken from the system. Nothing changes on macOS 14 or later.
+- Builds with Swift 6.2.
 
 ## 1.0.1 — 2026-10-12
 
