@@ -156,14 +156,13 @@ struct MenuBarPanel: View {
                     .foregroundStyle(Color.accentColor)
                     .interpolationMethod(.monotone)
                 }
-                .chartYScale(domain: Double(max(0, (agg.min ?? 0) - 3))...Double((agg.max ?? 0) + 3))
+                .chartYScale(domain: Self.yDomain(agg))
                 .chartXAxis(.hidden)
                 .chartYAxis {
                     AxisMarks(position: .trailing, values: .automatic(desiredCount: 2)) { value in
                         AxisValueLabel {
                             if let v = value.as(Double.self) {
-                                let t = Formatters.temperatureUnit == .fahrenheit ? Int((v * 9.0 / 5.0 + 32.0).rounded()) : Int(v)
-                                Text("\(t)°")
+                                Text(Self.axisLabel(v))
                             }
                         }
                     }
@@ -174,6 +173,18 @@ struct MenuBarPanel: View {
                 .accessibilityValue(TemperatureHistoryView.legendText(agg))
             }
         }
+    }
+
+    // Kept out of miniChart: inline, this arithmetic made the Swift 6.2 type-checker time out.
+    private static func yDomain(_ agg: AggregationResult) -> ClosedRange<Double> {
+        let low: Int = max(0, (agg.min ?? 0) - 3)
+        let high: Int = (agg.max ?? 0) + 3
+        return Double(low)...Double(high)
+    }
+
+    private static func axisLabel(_ celsius: Double) -> String {
+        let value: Int = Formatters.temperatureUnit == .fahrenheit ? Int((celsius * 9.0 / 5.0 + 32.0).rounded()) : Int(celsius)
+        return "\(value)°"
     }
 
     private func menuButton(_ title: String, action: @escaping () -> Void) -> some View {
