@@ -2,7 +2,7 @@ import Foundation
 
 public struct NVMeBackend: HealthBackend {
     public static func canHandle(bsdName: String) -> Bool {
-        let (protocolType, _, _) = ProtocolDetector.detect(bsdName: bsdName)
+        let (protocolType, _, _, _) = ProtocolDetector.detect(bsdName: bsdName)
         return protocolType == .nvme
     }
     

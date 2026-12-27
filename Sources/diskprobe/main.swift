@@ -145,14 +145,17 @@ if args.count > 1 {
         let bsdName = args[2]
         
         do {
-            let (protocolType, _, _) = ProtocolDetector.detect(bsdName: bsdName)
+            let (protocolType, _, _, smartAccess) = ProtocolDetector.detect(bsdName: bsdName)
             
             let snapshot: DiskHealthSnapshot
-            if protocolType == .nvme {
+            switch smartAccess {
+            case .nvme:
                 snapshot = try NVMeBackend.read(bsdName: bsdName)
-            } else if protocolType == .ata || protocolType == .pcieAhci {
+            case .ata:
                 snapshot = try ATABackend.read(bsdName: bsdName)
-            } else {
+            case .ses:
+                snapshot = try SESBackend.read(bsdName: bsdName)
+            case .none:
                 print("Error: Unsupported protocol for SMART reading (\(protocolType)).")
                 exit(1)
             }

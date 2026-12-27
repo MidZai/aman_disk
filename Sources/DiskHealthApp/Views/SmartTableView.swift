@@ -139,7 +139,8 @@ struct SmartTableView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 case .ata(let ata):
-                    Text(L("ATA S.M.A.R.T. · normalized values: higher is better, the threshold is set by the manufacturer", "ATA S.M.A.R.T. · valeurs normalisées : plus haut = mieux, le seuil est fixé par le fabricant"))
+                    let sesTag = disk.physical.smartAccess == .ses ? " (SES)" : ""
+                    Text(L("ATA S.M.A.R.T.\(sesTag) · normalized values: higher is better, the threshold is set by the manufacturer", "ATA S.M.A.R.T.\(sesTag) · valeurs normalisées : plus haut = mieux, le seuil est fixé par le fabricant"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     if !ata.checksumValid {

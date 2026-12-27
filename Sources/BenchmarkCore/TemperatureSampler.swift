@@ -12,7 +12,7 @@ public protocol TemperatureSamplerDelegate: AnyObject {
 /// 70 °C could never trigger), and the thread and timer leaked on every test.
 public final class TemperatureSampler: @unchecked Sendable {
     private let bsdName: String
-    private let protocolType: StorageProtocol
+    private let smartAccess: SmartAccess
     private let connection: Connection
     private let queue = DispatchQueue(label: "io.github.aman-disk.temperature-sampler", qos: .utility)
     private var timer: DispatchSourceTimer?
@@ -28,9 +28,9 @@ public final class TemperatureSampler: @unchecked Sendable {
     public var currentTempC: Int? { lock.withLock { _currentTempC } }
     public var maxTempC: Int? { lock.withLock { _maxTempC } }
 
-    public init(bsdName: String, protocolType: StorageProtocol, connection: Connection) {
+    public init(bsdName: String, smartAccess: SmartAccess, connection: Connection) {
         self.bsdName = bsdName
-        self.protocolType = protocolType
+        self.smartAccess = smartAccess
         self.connection = connection
     }
 
@@ -42,7 +42,7 @@ public final class TemperatureSampler: @unchecked Sendable {
     /// so the starting temperature is known as soon as this function returns.
     public func start() {
         queue.sync { self.sample() }
-        let interval: TimeInterval = protocolType == .nvme ? 2.0 : 5.0
+        let interval: TimeInterval = smartAccess == .nvme ? 2.0 : 5.0
         let t = DispatchSource.makeTimerSource(queue: queue)
         t.schedule(deadline: .now() + interval, repeating: interval, leeway: .milliseconds(250))
         t.setEventHandler { [weak self] in self?.sample() }
@@ -60,13 +60,15 @@ public final class TemperatureSampler: @unchecked Sendable {
     /// Call on `queue`.
     private func sample() {
         let snapshot: DiskHealthSnapshot?
-        switch protocolType {
+        switch smartAccess {
         case .nvme:
             snapshot = try? NVMeBackend.read(bsdName: bsdName, knownIdentify: knownIdentify)
             if case .nvme(_, let identify)? = snapshot { knownIdentify = identify }
-        case .ata, .pcieAhci:
+        case .ata:
             snapshot = try? ATABackend.read(bsdName: bsdName)
-        default:
+        case .ses:
+            snapshot = try? SESBackend.read(bsdName: bsdName)
+        case .none:
             snapshot = nil
         }
         guard let snapshot else { return }

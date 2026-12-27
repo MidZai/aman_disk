@@ -248,14 +248,15 @@ final class AppManager: ObservableObject {
         var health = HealthAssessment(status: .unknown, healthPercent: nil, reasons: [L("No S.M.A.R.T. information available.", "Pas d'information S.M.A.R.T. disponible.")])
         if physical.healthCapability == .supported {
             do {
-                switch physical.protocolType {
+                switch physical.smartAccess {
                 case .nvme: snapshot = try NVMeBackend.read(bsdName: physical.bsdName, knownIdentify: knownIdentify)
-                case .ata, .pcieAhci:
+                case .ata:
                     let autoEnable = UserDefaults.standard.object(forKey: PreferenceKey.autoEnableSmart) as? Bool ?? true
                     let result = try SmartActivator(memory: smartMemory).read(bsdName: physical.bsdName, autoEnable: autoEnable)
                     (snapshot, notice) = handle(result)
                     if snapshot == nil { current = physical.withCapability(.unsupported(reason: .smartDisabled)) }
-                default: break
+                case .ses: snapshot = try SESBackend.read(bsdName: physical.bsdName)
+                case .none: break
                 }
                 if let snap = snapshot {
                     health = evaluate(snap)
@@ -288,6 +289,11 @@ final class AppManager: ObservableObject {
                     case .ioError(let code): errorCode = code
                     case .unknown(let code): errorCode = code
                     case .parseFailed: errorCode = -12
+                    }
+                } else if let sesErr = error as? SESReadError {
+                    switch sesErr {
+                    case .readFailed(let code): errorCode = code
+                    case .noAttributes: errorCode = -12
                     }
                 } else {
                     errorCode = -99
@@ -433,10 +439,11 @@ final class AppManager: ObservableObject {
             // On NVMe, only the 512 bytes of the SMART log are read again (Identify doesn't change).
             targets.compactMap { disk -> RealDisk? in
                 let snapshot: DiskHealthSnapshot?
-                switch disk.physical.protocolType {
+                switch disk.physical.smartAccess {
                 case .nvme: snapshot = try? NVMeBackend.read(bsdName: disk.physical.bsdName, knownIdentify: disk.identify)
-                case .ata, .pcieAhci: snapshot = try? ATABackend.read(bsdName: disk.physical.bsdName)
-                default: snapshot = nil
+                case .ata: snapshot = try? ATABackend.read(bsdName: disk.physical.bsdName)
+                case .ses: snapshot = try? SESBackend.read(bsdName: disk.physical.bsdName)
+                case .none: snapshot = nil
                 }
                 guard let snap = snapshot else { return nil }
                 let now = Date()

@@ -1,6 +1,7 @@
 import Foundation
 import IOKit
 import DiskArbitration
+import CDiskIO
 
 public enum ProtocolDetector {
     public static let ataSmartPluginUUIDs: Set<String> = [
@@ -16,16 +17,16 @@ public enum ProtocolDetector {
         }
     }
 
-    public static func detect(bsdName: String) -> (StorageProtocol, MediumType, HealthCapability) {
+    public static func detect(bsdName: String) -> (StorageProtocol, MediumType, HealthCapability, SmartAccess) {
         guard let session = DASessionCreate(kCFAllocatorDefault) else {
-            return (.unknown, .unknown, .unsupported(reason: .noSmartInterface))
+            return (.unknown, .unknown, .unsupported(reason: .noSmartInterface), .none)
         }
 
         // Direct lookup by BSD name (instead of walking every IOMedia in the system).
         let targetService = IOServiceGetMatchingService(ioMainPort, IOBSDNameMatching(ioMainPort, 0, bsdName))
 
         guard targetService != 0 else {
-            return (.unknown, .unknown, .unsupported(reason: .noSmartInterface))
+            return (.unknown, .unknown, .unsupported(reason: .noSmartInterface), .none)
         }
 
         var isNVMeSmartCapable = false
@@ -109,24 +110,29 @@ public enum ProtocolDetector {
         }
 
         if isNVMeSmartCapable {
-            return (.nvme, mediumType, .supported)
+            return (.nvme, mediumType, .supported, .nvme)
         }
         if isATASmartCapable && (hasATASMARTPlugin || !daProtocol.contains("USB")) {
             if isPCIeAHCI {
-                return (.pcieAhci, mediumType, .supported)
+                return (.pcieAhci, mediumType, .supported, .ata)
             }
-            return (.ata, mediumType, .supported)
+            return (.ata, mediumType, .supported, .ata)
         }
         if daProtocol == "USB" || daProtocol == "USB-C" || daProtocol == "USB (Attached SCSI)" {
-            return (.usb, mediumType, .unsupported(reason: .usbBridge))
+            // WD drives block ATA passthrough but expose SMART via the SES device.
+            let hasSES = bsdName.withCString { cdiskio_has_ses_sibling($0) == 1 }
+            if hasSES {
+                return (.usb, mediumType, .supported, .ses)
+            }
+            return (.usb, mediumType, .unsupported(reason: .usbBridge), .none)
         }
         if daProtocol == "Secure Digital" || daProtocol == "SD" || daModel.contains("SD Card Reader") {
-            return (.sdCard, mediumType, .unsupported(reason: .sdCardReader))
+            return (.sdCard, mediumType, .unsupported(reason: .sdCardReader), .none)
         }
         if daProtocol == "Virtual Interface" || daProtocol == "Disk Image" || daModel.contains("VMware") || daModel.contains("VBOX") || daModel.contains("Parallels") || daModel.contains("Virtual") {
-            return (.virtualDisk, mediumType, .unsupported(reason: .virtualDisk))
+            return (.virtualDisk, mediumType, .unsupported(reason: .virtualDisk), .none)
         }
 
-        return (.unknown, mediumType, .unsupported(reason: .noSmartInterface))
+        return (.unknown, mediumType, .unsupported(reason: .noSmartInterface), .none)
     }
 }

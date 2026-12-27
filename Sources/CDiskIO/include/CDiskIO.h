@@ -23,4 +23,17 @@ int cdiskio_read_ata_snapshot(const char *bsd_name, unsigned char *smart_data, u
 // Turns S.M.A.R.T. on (SMARTEnableDisableOperations(true)) and nothing else.
 int cdiskio_enable_ata_smart(const char *bsd_name);
 
+// WD SES bridge (My Passport / My Book): SMART is read via RECEIVE DIAGNOSTIC
+// RESULTS on the SES device instead of ATA passthrough. Read-only.
+// has_ses_sibling: 1 if disk bsd_name has a WD SES device, 0 otherwise.
+int cdiskio_has_ses_sibling(const char *bsd_name);
+// read_ses_smart: fills 512 bytes of ATA SMART data, the pass/fail flag
+// (0 pass, 1 fail, -1 unknown) and identity strings. 0 on success.
+int cdiskio_read_ses_smart(const char *bsd_name,
+                           unsigned char *smart_data, int smart_size,
+                           int *threshold_exceeded,
+                           char *model, int model_size,
+                           char *firmware, int firmware_size,
+                           char *serial, int serial_size);
+
 #endif /* CDISKIO_H_ */
