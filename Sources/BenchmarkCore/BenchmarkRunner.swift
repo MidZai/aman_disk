@@ -199,7 +199,7 @@ public final class BenchmarkRunner: TemperatureSamplerDelegate, @unchecked Senda
 
         let activity = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled], reason: L("Aman Disk performance test", "Test de performances Aman Disk"))
 
-        let sampler = TemperatureSampler(bsdName: physicalDisk.bsdName, protocolType: physicalDisk.protocolType, connection: physicalDisk.connection)
+        let sampler = TemperatureSampler(bsdName: physicalDisk.bsdName, smartAccess: physicalDisk.smartAccess, connection: physicalDisk.connection)
         sampler.delegate = self
         sampler.onSnapshot = onTemperatureSnapshot
         sampler.start()

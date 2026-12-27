@@ -22,6 +22,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
     public let usbBcdUSB: UInt16?
     public let usbIsUAS: Bool?
     public let protocolType: StorageProtocol
+    public let smartAccess: SmartAccess
     public let mediumType: MediumType
     public let healthCapability: HealthCapability
     public let smartAvailability: SmartAvailability?
@@ -45,6 +46,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
         usbBcdUSB: UInt16? = nil,
         usbIsUAS: Bool? = nil,
         protocolType: StorageProtocol,
+        smartAccess: SmartAccess = .none,
         mediumType: MediumType,
         healthCapability: HealthCapability,
         smartAvailability: SmartAvailability? = nil,
@@ -83,6 +85,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
         self.usbBcdUSB = usbBcdUSB
         self.usbIsUAS = usbIsUAS
         self.protocolType = protocolType
+        self.smartAccess = smartAccess
         self.mediumType = mediumType
         self.healthCapability = healthCapability
         self.smartAvailability = smartAvailability
@@ -106,6 +109,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
         usbBcdUSB: UInt16? = nil,
         usbIsUAS: Bool? = nil,
         protocolType: StorageProtocol,
+        smartAccess: SmartAccess = .none,
         mediumType: MediumType,
         healthCapability: HealthCapability,
         smartAvailability: SmartAvailability? = nil,
@@ -138,6 +142,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
             usbBcdUSB: usbBcdUSB,
             usbIsUAS: usbIsUAS,
             protocolType: protocolType,
+            smartAccess: smartAccess,
             mediumType: mediumType,
             healthCapability: healthCapability,
             smartAvailability: smartAvailability,
@@ -165,6 +170,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
         usbBcdUSB       = try c.decodeIfPresent(UInt16.self, forKey: .usbBcdUSB)
         usbIsUAS        = try c.decodeIfPresent(Bool.self, forKey: .usbIsUAS)
         protocolType    = try c.decode(StorageProtocol.self, forKey: .protocolType)
+        smartAccess     = try c.decodeIfPresent(SmartAccess.self, forKey: .smartAccess) ?? .none
         mediumType      = try c.decode(MediumType.self, forKey: .mediumType)
         healthCapability = try c.decode(HealthCapability.self, forKey: .healthCapability)
         smartAvailability = try c.decodeIfPresent(SmartAvailability.self, forKey: .smartAvailability)
@@ -193,7 +199,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
     private enum CodingKeys: String, CodingKey {
         case bsdName, model, sizeBytes, isInternal, connection, driveConnection, volumeNames
         case usbVendorID, usbProductID, usbVendorName, usbProductName, usbLinkSpeedBps, usbBcdUSB, usbIsUAS
-        case protocolType, mediumType, healthCapability, smartAvailability, serialNumber
+        case protocolType, smartAccess, mediumType, healthCapability, smartAvailability, serialNumber
         case isVirtual, isDiskImage
     }
 
@@ -214,6 +220,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
             usbBcdUSB: usbBcdUSB,
             usbIsUAS: usbIsUAS,
             protocolType: protocolType,
+            smartAccess: smartAccess,
             mediumType: mediumType,
             healthCapability: capability,
             smartAvailability: smartAvailability,
@@ -241,6 +248,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
             usbBcdUSB: usbBcdUSB,
             usbIsUAS: usbIsUAS,
             protocolType: protocolType,
+            smartAccess: smartAccess,
             mediumType: mediumType,
             healthCapability: healthCapability,
             smartAvailability: smartAvailability,
@@ -267,6 +275,7 @@ public struct PhysicalDisk: Codable, Identifiable, Hashable {
             usbBcdUSB: usbBcdUSB,
             usbIsUAS: usbIsUAS,
             protocolType: protocolType,
+            smartAccess: smartAccess,
             mediumType: mediumType,
             healthCapability: healthCapability,
             smartAvailability: availability,

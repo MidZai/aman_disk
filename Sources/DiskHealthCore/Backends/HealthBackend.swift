@@ -4,6 +4,14 @@ public enum StorageProtocol: String, Codable, Hashable {
     case nvme, ata, pcieAhci, sdCard, virtualDisk, usb, unknown
 }
 
+/// How S.M.A.R.T. is read — not the device's protocol.
+public enum SmartAccess: String, Codable, Hashable {
+    case none
+    case nvme   // NVMe "SMART / Health Information" log page
+    case ata    // ATA passthrough (SATA, AHCI or SAT)
+    case ses    // SCSI Enclosure Services diagnostic page (WD USB bridge)
+}
+
 public enum MediumType: String, Codable, Hashable {
     case solidState, rotational, unknown
 }

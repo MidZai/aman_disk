@@ -56,7 +56,7 @@ public enum DiskDiscovery {
                     }
                     
                     let volumeNames = getVolumeNames(for: bsdName, session: session)
-                    let (protocolType, mediumType, healthCapability) = ProtocolDetector.detect(bsdName: bsdName)
+                    let (protocolType, mediumType, healthCapability, smartAccess) = ProtocolDetector.detect(bsdName: bsdName)
                     
                     let driveConnection = DriveClassifier.classify(
                         protocolCharacteristics: protocolChars,
@@ -143,6 +143,7 @@ public enum DiskDiscovery {
                         usbBcdUSB: usbBcdUSB,
                         usbIsUAS: usbIsUAS,
                         protocolType: protocolType,
+                        smartAccess: smartAccess,
                         mediumType: mediumType,
                         healthCapability: healthCapability,
                         smartAvailability: smartAvailability,
