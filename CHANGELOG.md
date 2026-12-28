@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A Mac set to a language the app does not have now opens in English, not French.
+
 ## 1.0.2 — 2026-12-06
 
 ### Veridis Go
